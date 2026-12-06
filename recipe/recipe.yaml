@@ -13,7 +13,7 @@ source:
 build:
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 0
+  number: 1
 
 requirements:
   host:
@@ -23,22 +23,26 @@ requirements:
   run:
     - python >=${{ python_min }}
     - tomli
-    - ase
-    - arrayff
-    - array-api-compat >=1.15
-    - array-api-extra >=0.11
-    - h5py
+    - ase >=3.20
+    - arrayff >=0.2
     - pymatgen >2023.6
     - rdkit >=2025
-    - scikit-learn >=1.5
-    - pyarrow
-    - python-igraph >=0.11
-    - hydra-core
     - numpy >=2.0
+    - scipy >=1.10
+    - array-api-compat >=1.15
+    - array-api-extra >=0.11
+    - pyarrow
+    - pandas
+    - python-igraph >=0.11
     - numpydantic
-    - pydantic >=2.11
+    - pydantic >=2.10
+    - annotated-types
+    - joblib
     - tomli-w
+    - pyyaml >=6.0
+    - omegaconf >=2.1
     - typing-extensions
+    - spglib >=2
 
 tests:
   - python:
